@@ -241,6 +241,7 @@ cd combatated
 
 | Check | Command |
 | --- | --- |
+| Git hooks (once per clone) | `git config core.hooksPath .githooks` |
 | Format | `./gradlew spotlessApply` |
 | Fast loop (active version) | `./gradlew :26.3:compileJava :26.3:compileClientJava :26.3:test` |
 | Everything CI runs | `./gradlew spotlessCheck build` |

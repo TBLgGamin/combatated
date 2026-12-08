@@ -15,7 +15,9 @@ issue: see [SECURITY.md](SECURITY.md).
 
 The Development section of the [README](README.md#development) lists the
 requirements, the setup and the checks. Run the checks before you push; CI runs
-them too.
+them too. Enable the git hooks once per clone with
+`git config core.hooksPath .githooks`: they check formatting before a commit
+and the commit message format.
 
 ## Commit messages
 

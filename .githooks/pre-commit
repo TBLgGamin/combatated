@@ -1,0 +1,9 @@
+#!/bin/sh
+# Checks formatting before a commit that touches files Spotless formats.
+# Enable once per clone: git config core.hooksPath .githooks
+if git diff --cached --name-only --diff-filter=ACMR | grep -qE '\.(java|kts|json|md|yml|toml|properties)$|^\.gitignore$'; then
+  ./gradlew spotlessCheck --quiet || {
+    echo "pre-commit: formatting is off. Run ./gradlew spotlessApply and stage the result." >&2
+    exit 1
+  }
+fi

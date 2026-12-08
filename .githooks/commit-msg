@@ -1,0 +1,10 @@
+#!/bin/sh
+# Commit messages are conventional commits (see CONTRIBUTING.md).
+subject=$(head -n 1 "$1")
+case "$subject" in
+  Merge\ * | Revert\ * | fixup!\ * | squash!\ *) exit 0 ;;
+esac
+if ! printf '%s\n' "$subject" | grep -qE '^(feat|fix|perf|refactor|docs|build|ci|chore|style|test|revert)(\([a-z0-9_-]+\))?!?: .+'; then
+  echo "commit-msg: \"$subject\" is not a conventional commit, e.g. \"feat(armor_hud): show the held item\"." >&2
+  exit 1
+fi
