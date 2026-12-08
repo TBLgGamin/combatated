@@ -28,19 +28,23 @@
 
 ---
 
-Combatated is one client-side Fabric mod made up of small PvP features: an
-armor and arrow HUD, a block counter, a combo counter, cooldown timers, outlines that tell you whether a
-hit or a block placement will work, and more. Each feature does what we think
-is right for PvP, with defaults to match, and you can switch each one on or off
-and tune its values, for example _`config/combatated/block_counter.json` →
-`"handWarnCount": 8`_, or in a config screen that looks like the vanilla
-options screens.
+<p align="center">
+  <img src="docs/media/screenshots/combo_counter.png" alt="A jump-crit landing on an opponent on a Skywars island, with the rainbow combo counter under the crosshair" width="100%">
+</p>
 
-A disabled feature costs nothing: its mixins are never applied and its code
-never runs. The mod depends only on Fabric API, and everything it draws uses
-vanilla's own item icons, durability bars, fonts and outlines. The config
-screen opens from [Mod Menu](https://modrinth.com/mod/modmenu), which is
-optional.
+Combatated is one client-side Fabric mod made up of small PvP features: an
+armor and arrow HUD, a block counter for bridging, a combo counter, cooldown
+timers, a shield indicator, a placement outline and more. Each feature does
+what we think is right for PvP, with defaults to match, and you can switch
+each one on or off and tune its values in a config screen that looks like the
+vanilla options screens, or in plain JSON, for example
+_`config/combatated/block_counter.json` → `"handWarnCount": 8`_.
+
+Everything it draws uses vanilla's own item icons, durability bars, fonts and
+outlines, so it looks like part of the game. A disabled feature costs nothing:
+its mixins are never applied and its code never runs. The mod needs only
+Fabric API; the config screen opens from
+[Mod Menu](https://modrinth.com/mod/modmenu), which is optional.
 
 ## Table of contents
 
@@ -57,30 +61,67 @@ optional.
 
 ## Features
 
+<table>
+  <tr>
+    <td width="50%"><img src="docs/media/screenshots/armor_hud.png" alt="Armor HUD next to the hotbar during a fight"></td>
+    <td width="50%"><img src="docs/media/screenshots/placement_outline-bridging.png" alt="Green placement outline while bridging over the void"></td>
+  </tr>
+  <tr>
+    <td><b>Armor HUD.</b> Your armor, the weapon in your hand and your arrows next to the hotbar, with vanilla durability bars and the durability left above each piece. It turns yellow, then red, as a piece wears out.</td>
+    <td><b>Placement outline.</b> While you bridge, the outline of the block you aim at turns green when your block will go there and red when vanilla would refuse, decided by the game's own placement rules.</td>
+  </tr>
+  <tr>
+    <td><img src="docs/media/screenshots/block_counter.png" alt="Block counter under the crosshair while bridging"></td>
+    <td><img src="docs/media/screenshots/shield_indicator-blocking.png" alt="Red box around an opponent's raised shield"></td>
+  </tr>
+  <tr>
+    <td><b>Block counter.</b> <code>in hand / in inventory</code> under the crosshair, each number with its own colors, so you know when to switch slots and when to restock.</td>
+    <td><b>Shield indicator.</b> A box around opponents' shields: green while your hits land, red once the shield really blocks, after vanilla's quarter-second raise delay.</td>
+  </tr>
+  <tr>
+    <td><img src="docs/media/screenshots/cooldown_timers.png" alt="Ender pearl cooldown on the hotbar slot right after a throw"></td>
+    <td><img src="docs/media/screenshots/stats_hud.png" alt="FPS, CPS and kills/deaths in the corner during a fight"></td>
+  </tr>
+  <tr>
+    <td><b>Cooldown timers.</b> The seconds left on ender pearls, wind charges and other items on cooldown, right on their hotbar slot.</td>
+    <td><b>Stats HUD.</b> FPS, ping, clicks per second, and kills, deaths and K/D since you joined.</td>
+  </tr>
+  <tr>
+    <td><img src="docs/media/screenshots/low_shield_fire.png" alt="Lowered shield and fire overlay while burning"></td>
+    <td><img src="docs/media/screenshots/menu-screen.png" alt="The config screen, in vanilla style"></td>
+  </tr>
+  <tr>
+    <td><b>Low shield and fire.</b> Your first-person shield and the burning overlay sit lower, so you see more of the fight.</td>
+    <td><b>Vanilla-style settings.</b> Every feature and option in a config screen built from the game's own widgets, grouped by category.</td>
+  </tr>
+</table>
+
+Above, the <b>combo counter</b>: the hits you land in a row, in rainbow text
+under the crosshair.
+
+- **One mod, many toggles.** Every feature lives in this one jar and can be
+  switched on or off on its own.
+- **One look.** Colors, text shadow and line width come from one shared theme,
+  so every feature changes color together.
+- **Settings that keep working.** Every option is in a JSON file created with
+  defaults on first launch and in the config screen. An invalid value falls
+  back to its own default; the other options are kept.
+- **Zero cost when off.** The mixins of a disabled feature are skipped when the
+  game starts, and HUD numbers are only reformatted when they change.
+
+### All features
+
 | Feature | Id | What it does |
 | --- | --- | --- |
 | Armor HUD | `armor_hud` | Your four armor pieces and the weapon or tool in your hand as item icons with the vanilla durability bar, in a row next to the hotbar, with the remaining durability (or percentage) above each one. At the outer end, the arrows in your inventory, shown when you have arrows or carry a bow or crossbow. Hidden in creative and spectator. |
 | Shield indicator | `shield_indicator` | A line box around other players' shields: green while a hit lands, red once the shield really blocks (after vanilla's 0.25 s raise delay). Hidden behind walls. |
 | Placement outline | `placement_outline` | While you hold a block, the targeted block's outline turns green when right-clicking would place your block against it and red when vanilla's placement rules would refuse. |
 | Cooldown timers | `cooldown_timers` | Seconds left on hotbar and offhand items that are on cooldown (ender pearls, chorus fruit, wind charges), in tenths for the last seconds. |
-| Block counter | `block_counter` | `in hand / in inventory` for the held block under the crosshair, each number colored by its own thresholds, so you know when to switch slots and when to restock. Hidden in creative. |
+| Block counter | `block_counter` | `in hand / in inventory` for the held block under the crosshair, each number colored by its own thresholds. Hidden in creative. |
 | Combo counter | `combo_counter` | The number of hits you landed in a row on players and mobs, in larger text with a rainbow shimmer, under the block counter. Ends when you take damage or after 3 seconds without a hit. |
 | Stats HUD | `stats_hud` | Your FPS, measured ping, clicks per second (attack and use) and kills, deaths and K/D since you joined, in a corner of the screen. Kills are read from the server's death messages. Hidden while the debug screen is open. |
 | Low shield and fire | `low_shield_fire` | Draws the first-person shield and the burning overlay lower, so they cover less of the screen. |
-| Reach outline | `reach_outline` | A line box around other players' hitboxes: the parts within your attack reach are green, the rest red. Hidden behind walls. |
-
-- **One mod, many toggles.** Every feature lives in this one jar and can be
-  switched on or off on its own.
-- **One look.** Colors, text shadow and line width come from one shared theme,
-  so every feature changes color together.
-- **Config files or a vanilla screen.** Every option is in a JSON file that is
-  created with defaults on first launch, and in a config screen that Mod Menu
-  opens. An invalid value falls back to its own default; the other options are
-  kept.
-- **Zero cost when off.** The mixins of a disabled feature are skipped when the
-  game starts. HUD numbers are only reformatted when they change.
-- **Several Minecraft versions from one codebase.** Each supported version is
-  built from the same source by Stonecutter.
+| Reach outline | `reach_outline` | A line box around other players' hitboxes: the parts within your attack reach are green, the rest red. Hidden behind walls. See [server rules](#server-rules). |
 
 ## Quick start
 
@@ -247,9 +288,14 @@ cd combatated
 | Everything CI runs | `./gradlew spotlessCheck build` |
 | Client | `./gradlew :26.3:runClient` |
 | Dedicated server (for multiplayer tests) | `./gradlew :26.3:runServer` |
+| Screenshots (opens a game window per feature) | `./gradlew :26.3:screenshots`, or `-Pscenes=reach_outline,menu` for some |
 | Publish to Modrinth (dry run without a token) | `./gradlew publishMods` |
 
-The jars end up in `versions/<mc>/build/libs/`.
+The jars end up in `versions/<mc>/build/libs/`. The screenshots in
+`docs/media/screenshots/` are shot by a real client on a generated Skywars map
+against a [Carpet](https://modrinth.com/mod/carpet) bot; every scene is one
+entry in `src/gametest/.../Scenes.java`, and each picture is shot with only its
+own feature enabled.
 
 - **Lint.** `javac -Xlint:all -Werror`, [Error Prone](https://errorprone.info/)
   and [NullAway](https://github.com/uber/NullAway) (JSpecify `@NullMarked`)
@@ -272,7 +318,8 @@ The jars end up in `versions/<mc>/build/libs/`.
   request and uploads the jars.
 - **Publishing.** Set `publish.modrinth` in `gradle.properties` and
   `MODRINTH_TOKEN` in the environment, then run `./gradlew publishMods`. The
-  Modrinth project icon is `docs/media/modrinth-icon.png`.
+  Modrinth project icon is `docs/media/modrinth-icon.png`; the gallery images are
+  `docs/media/screenshots/`.
 
 ```text
 src/main/java/…/feature/        feature framework (toggles, option model, loader)
