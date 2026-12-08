@@ -6,9 +6,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -20,10 +17,10 @@ class FeatureLoaderTest {
     record Options(int range, boolean sound) {}
 
     static final class TestFeature implements Feature<Options> {
-        static final MapCodec<Options> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-                        FeatureOptions.option("range", Codec.intRange(1, 10), 3).forGetter(Options::range),
-                        FeatureOptions.option("sound", Codec.BOOL, true).forGetter(Options::sound))
-                .apply(i, Options::new));
+        static final Option.IntRange RANGE = FeatureOptions.intRange("range", 1, 10, 3);
+        static final Option.Toggle SOUND = FeatureOptions.toggle("sound", true);
+        static final OptionSet<Options> OPTIONS =
+                OptionSet.of(values -> new Options(values.get(RANGE), values.get(SOUND)), RANGE, SOUND);
 
         private final FeatureInfo info;
 
@@ -37,8 +34,8 @@ class FeatureLoaderTest {
         }
 
         @Override
-        public MapCodec<Options> options() {
-            return CODEC;
+        public OptionSet<Options> options() {
+            return OPTIONS;
         }
 
         @Override

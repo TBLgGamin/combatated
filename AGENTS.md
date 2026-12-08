@@ -1,7 +1,8 @@
 # Combatated
 
 One Fabric mod of PvP features. Each feature can be switched on or off, and
-every option lives in a config file. There is no in-game config menu.
+every option lives in a JSON config file, which you edit by hand or in a
+vanilla-style config screen that Mod Menu opens. Changes apply after a restart.
 
 ## Core values
 
@@ -16,21 +17,25 @@ ship, however useful it looks.
    decides what a feature does. Customization decides how much of it you get.
 3. **Lightweight and fast.** A disabled feature costs nothing: its mixins are
    never applied and its code never runs. Nothing allocates or does work per
-   tick or per frame unless it has to. Dependencies are Fabric API only: no
-   config libraries and no bundled jars.
+   tick or per frame unless it has to. Dependencies are Fabric API only (Mod
+   Menu is optional): no config libraries and no bundled jars.
 4. **Highly customizable.** Every feature can be toggled, and every tunable
    value is an option in its JSON file. A missing or invalid option falls back
-   to its own default without resetting the others. Mod Menu lists the mod, but
-   the mod has no config screen of its own.
+   to its own default without resetting the others. Options are edited in the
+   JSON files or in a config screen, built from vanilla widgets only, that Mod
+   Menu opens. Changes apply after a restart.
 
 ## Layout
 
 | Path | What |
 | --- | --- |
-| `src/main/java/.../feature/` | Feature framework: `Feature`, `FeatureInfo`, `FeatureCatalog`, `FeatureToggles`, `FeatureLoader` |
+| `src/main/java/.../feature/` | Feature framework: `Feature`, `FeatureInfo`, `FeatureCatalog`, `FeatureToggles`, `FeatureLoader`, and the option model `Option`, `OptionSet`, `OptionsFile` |
 | `src/main/java/.../mixin/` | Common mixins, one subpackage per feature, plus `CombatatedMixinPlugin` |
 | `src/main/java/.../<feature>/` | Common (both sides) feature code |
 | `src/client/java/.../client/` | Client-only code; Loom's split source sets stop it leaking into the server |
+| `src/client/java/.../client/<feature>/` | One package per client feature |
+| `src/client/java/.../client/ui/` | Shared visuals: `Theme` (`config/combatated/theme.json`), `HudPainter`, `HotbarLayout`, `CachedText` |
+| `src/client/java/.../client/config/` | Config screen opened from Mod Menu; it is generated from every feature's options, so it needs no code per feature |
 | `src/client/java/.../client/mixin/<feature>/` | Client mixins |
 | `src/test/java/` | JUnit tests for logic that runs without a game |
 | `versions/<mc>/gradle.properties` | Per-Minecraft-version dependency pins (Stonecutter node) |
@@ -43,10 +48,11 @@ ship, however useful it looks.
 Use the `combatated-feature` skill (`.omp/skills/combatated-feature/SKILL.md`).
 In short:
 
-1. Add a `FeatureInfo` to `FeatureCatalog.ALL`.
-2. Implement `Feature<Options>`. Options are a record with a `MapCodec`, and
-   every field is `FeatureOptions.option(name, codec, default)`.
-3. Register it in `CommonFeatures.ALL` or `ClientFeatures.ALL`.
+1. Add a `FeatureInfo` constant to `FeatureCatalog` and list it in `ALL`.
+2. Implement `Feature<Options>`. Declare each option as an `Option` constant
+   from the `FeatureOptions` factories and collect them in an `OptionSet`,
+   which builds the `Options` record.
+3. Register it in `CommonFeatures.ALL` or `ClientFeatures.all(theme)`.
 4. Put its mixins in `mixin/<feature_id>/` or `client/mixin/<feature_id>/`,
    and list them in the mixin config.
 
@@ -54,6 +60,12 @@ The config file is `config/combatated/<feature_id>.json`. It holds `enabled`
 plus the options, and is written with defaults on first launch. Toggling
 `enabled` takes effect after a restart, because that is when mixins are
 applied.
+
+The config screen lists every feature and every option of its `OptionSet`. It
+needs lang keys in `src/main/resources/assets/combatated/lang/en_us.json`:
+`combatated.feature.<id>` and its `.tooltip`, and `combatated.option.<id>.<name>`
+with its `.tooltip` and, for a choice, one key per value
+(`combatated.option.<id>.<name>.<value>`).
 
 ## Multiple Minecraft versions
 

@@ -71,7 +71,9 @@ dependencies {
     minecraft("com.mojang:minecraft:$minecraft")
     implementation("net.fabricmc:fabric-loader:${prop("deps.fabric_loader")}")
     implementation("net.fabricmc.fabric-api:fabric-api:${prop("deps.fabric_api")}")
-    // Not a dependency of the mod: only loaded in dev runs to check the Mod Menu listing.
+    // Mod Menu is optional: compiled against for the config screen's entrypoint, never bundled or required.
+    compileOnly("maven.modrinth:modmenu:${prop("deps.modmenu")}")
+    // Only loaded in dev runs, so the config screen can be opened from Mod Menu.
     localRuntime("maven.modrinth:modmenu:${prop("deps.modmenu")}")
 
     compileOnly(libs.jspecify)
@@ -81,6 +83,7 @@ dependencies {
     testImplementation(platform(libs.junit.bom))
     testImplementation(libs.junit.jupiter)
     testRuntimeOnly(libs.junit.platform.launcher)
+    testImplementation(sourceSets["client"].output)
 }
 
 java {
@@ -101,6 +104,12 @@ tasks.withType<JavaCompile>().configureEach {
         option("NullAway:ExcludedFieldAnnotations", "org.spongepowered.asm.mixin.Shadow")
         check("UnusedVariable", CheckSeverity.ERROR)
         check("MissingOverride", CheckSeverity.ERROR)
+        // Mixin handlers are private and only called from injected code.
+        option(
+            "UnusedMethod:ExemptingMethodAnnotations",
+            "org.spongepowered.asm.mixin.injection.Inject,org.spongepowered.asm.mixin.injection.ModifyArg," +
+                "com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation",
+        )
     }
 }
 

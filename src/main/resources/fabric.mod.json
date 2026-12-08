@@ -13,6 +13,7 @@
     "issues": "${source}/issues"
   },
   "license": "MIT",
+  "icon": "assets/${id}/icon.png",
   "environment": "*",
   "entrypoints": {
     "main": [
@@ -20,6 +21,9 @@
     ],
     "client": [
       "io.github.tblggamin.combatated.client.CombatatedClient"
+    ],
+    "modmenu": [
+      "io.github.tblggamin.combatated.client.CombatatedModMenu"
     ]
   },
   "mixins": [
@@ -34,6 +38,9 @@
     "minecraft": "${minecraft}",
     "java": ">=${java}",
     "fabric-api": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
   },
   "custom": {
     "modmenu": {

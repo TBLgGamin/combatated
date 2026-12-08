@@ -23,6 +23,8 @@ spotless {
             libs.versions.palantir.java.format
                 .get(),
         ).formatJavadoc(true)
+        // palantir writes `//?` as `// ?`, which Stonecutter no longer reads as a condition.
+        replaceRegex("Stonecutter conditions", "(?m)^(\\s*)// \\?", "$1//?")
         removeUnusedImports()
         forbidWildcardImports()
         endWithNewline()

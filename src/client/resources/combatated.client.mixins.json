@@ -4,7 +4,18 @@
   "package": "io.github.tblggamin.combatated.client.mixin",
   "plugin": "io.github.tblggamin.combatated.mixin.CombatatedMixinPlugin",
   "compatibilityLevel": "JAVA_25",
-  "client": [],
+  "client": [
+    "cooldown_timers.CooldownInstanceAccessor",
+    "cooldown_timers.ItemCooldownsAccessor",
+    "low_shield_fire.FirstPersonItemMixin",
+    "low_shield_fire.ScreenEffectRendererMixin",
+    "placement_outline.BlockItemInvoker",
+    "placement_outline.LevelRendererMixin",
+    "shield_indicator.ItemInHandLayerMixin",
+    "shield_indicator.ShieldSpecialRendererMixin",
+    "stats_hud.ClientPacketListenerMixin",
+    "stats_hud.KeyMappingMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   },
