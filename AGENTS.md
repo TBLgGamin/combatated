@@ -57,7 +57,8 @@ work back.
 8. **Features that show information about other players** get a line in the
    README's server rules section.
 9. **Don't launch a dev client to test** unless asked; the maintainer tests the jar
-   (`versions/<mc>/build/libs/`) in a launcher instance.
+   (`versions/<mc>/build/libs/`) in a launcher instance. The screenshot task is
+   the exception, when screenshots are asked for.
 
 ## Skills
 
@@ -66,6 +67,7 @@ work back.
 | `combatated-feature` | Adding or changing a feature: identity, options, labels, registration, docs |
 | `combatated-mixin` | Finding a hook point and writing a mixin that works on every version |
 | `combatated-release` | Building the jar, committing, pushing, checking CI, releasing |
+| `combatated-screenshots` | Adding, changing or reshooting the README and Modrinth screenshots |
 
 ## Layout
 
@@ -80,6 +82,7 @@ work back.
 | `src/client/java/.../client/config/` | Config screen opened from Mod Menu; it is generated from every feature's options, so it needs no code per feature |
 | `src/client/java/.../client/mixin/<feature>/` | Client mixins |
 | `src/test/java/` | JUnit tests for logic that runs without a game |
+| `src/gametest/java/` | Screenshot harness: client game test, Skywars arena, one `Scene` per picture (dev only, never in the jar) |
 | `versions/<mc>/gradle.properties` | Per-Minecraft-version dependency pins (Stonecutter node) |
 | `gradle/libs.versions.toml` | Build tooling versions (Dependabot updates these) |
 | `stonecutter.gradle.kts` | Active Minecraft version and Spotless config |
@@ -129,6 +132,7 @@ generates it.
 | Jars | `versions/<mc>/build/libs/combatated-<version>+<mc>.jar` |
 | Client with hotswap | `./gradlew :26.3:runClient` in debug, then Build › Recompile (Ctrl+Shift+F9) |
 | Dedicated server | `./gradlew :26.3:runServer` |
+| Screenshots | `./gradlew :26.3:screenshots` (`-Pscenes=<scene or group>,...` for some); opens game windows |
 | Publish dry run | `./gradlew publishMods` |
 
 ## Conventions

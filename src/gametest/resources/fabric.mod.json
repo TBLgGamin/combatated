@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "combatated-gametest",
+  "version": "1.0.0",
+  "name": "Combatated screenshots",
+  "description": "Shoots the README screenshots in a real client. Dev only: never part of the jar or of `check`.",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "io.github.tblggamin.combatated.gametest.ScreenshotTest"
+    ]
+  },
+  "depends": {
+    "combatated": "*",
+    "carpet": "*",
+    "fabric-client-gametest-api-v1": "*"
+  }
+}

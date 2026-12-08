@@ -59,12 +59,97 @@ loom {
 
 // runGameTest (part of `check`) boots a dedicated server with the mod and its
 // mixins, then exits: catches crashes and broken mixins on every version.
+// runClientGameTest is the other half and never part of the build: it starts a
+// real client and shoots the screenshots of src/gametest. That source set is
+// the only one with Carpet on its classpath, so neither the jar nor `check`
+// ever sees it.
 fabricApi {
     configureTests {
         createSourceSet = false
         enableClientGameTests = false
         eula = true
     }
+    configureTests {
+        modId = "combatated-gametest"
+        createSourceSet = true
+        enableGameTests = false
+        enableClientGameTests = true
+    }
+}
+
+// `./gradlew screenshots` shoots the scenes of src/gametest: one client per scene group (the part of a scene's name
+// before the first dash), with only that group's feature enabled, so every picture shows one feature. `-Pscenes=a,b`
+// picks scenes or groups. The groups and feature ids are read from the sources, so adding a scene needs no change here.
+val sceneGroups =
+    Regex("""Scene\.of\(\s*"([a-z_]+)""")
+        .findAll(rootProject.file("src/gametest/java/io/github/tblggamin/combatated/gametest/Scenes.java").readText())
+        .map { it.groupValues[1] }
+        .distinct()
+        .toList()
+val featureIds =
+    Regex("""new FeatureInfo\(\s*"([a-z_]+)"""")
+        .findAll(rootProject.file("src/main/java/io/github/tblggamin/combatated/feature/FeatureCatalog.java").readText())
+        .map { it.groupValues[1] }
+        .toList()
+val wantedScenes = providers.gradleProperty("scenes").orElse("")
+val shotGroups =
+    sceneGroups.filter { group ->
+        val wanted =
+            wantedScenes
+                .get()
+                .split(',')
+                .map(String::trim)
+                .filter(String::isNotEmpty)
+        wanted.isEmpty() || wanted.any { it == group || it.startsWith("$group-") }
+    }
+val screenshotDir =
+    rootProject.layout.projectDirectory
+        .dir("docs/media/screenshots")
+        .asFile.absolutePath
+
+loom {
+    runs.named("clientGameTest") {
+        // deleteGameTestRunDir empties this directory before every run: never share it with `run`.
+        runDirectory = layout.projectDirectory.dir("build/run/clientGameTest")
+        systemProperties.put("combatated.scenes", wantedScenes)
+        systemProperties.put("combatated.screenshots", screenshotDir)
+    }
+    shotGroups.forEach { group ->
+        runs.register("screenshots_$group") {
+            inherit(runs.getByName("clientGameTest"))
+            runDirectory = layout.projectDirectory.dir("build/run/screenshots/$group")
+            systemProperties.put("combatated.group", group)
+            systemProperties.put("combatated.scenes", wantedScenes)
+            systemProperties.put("combatated.screenshots", screenshotDir)
+        }
+    }
+}
+
+shotGroups.forEachIndexed { index, group ->
+    val configDir = layout.projectDirectory.dir("build/run/screenshots/$group/config/combatated").asFile
+    val ids = featureIds
+    tasks.matching { it.name == "runScreenshots_$group" }.configureEach {
+        if (index > 0) mustRunAfter("runScreenshots_${shotGroups[index - 1]}")
+        doFirst {
+            configDir.deleteRecursively()
+            configDir.mkdirs()
+            // `menu` keeps every feature at its default; a feature group enables that feature only.
+            if (group != "menu") {
+                ids.forEach { id -> configDir.resolve("$id.json").writeText("{\"enabled\": ${id == group}}\n") }
+            }
+        }
+    }
+}
+
+tasks.register("screenshots") {
+    group = "combatated"
+    description = "Shoots the README and Modrinth screenshots (opens a game window per scene group)."
+    dependsOn(shotGroups.map { "runScreenshots_$it" })
+}
+
+tasks.check {
+    // The screenshot harness is compiled with the mod so that it cannot rot; it is never run here.
+    dependsOn(sourceSets["gametest"].classesTaskName)
 }
 
 dependencies {
@@ -84,6 +169,11 @@ dependencies {
     testImplementation(libs.junit.jupiter)
     testRuntimeOnly(libs.junit.platform.launcher)
     testImplementation(sourceSets["client"].output)
+
+    // The screenshot run only: Carpet's /player command spawns the opponent bot, and the
+    // config screen is opened through Mod Menu's API.
+    "gametestRuntimeOnly"("maven.modrinth:carpet:${prop("deps.carpet")}")
+    "gametestImplementation"("maven.modrinth:modmenu:${prop("deps.modmenu")}")
 }
 
 java {
