@@ -1,4 +1,4 @@
-# Contributing to {{PROJECT}}
+# Contributing to combatated
 
 Thanks for helping. By taking part you agree to follow the
 [Code of Conduct](CODE_OF_CONDUCT.md). Security problems never go in a public
