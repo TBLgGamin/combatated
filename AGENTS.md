@@ -135,6 +135,7 @@ generates it.
 | Dedicated server | `./gradlew :26.3:runServer` |
 | Screenshots | `./gradlew :26.3:screenshots` (`-Pscenes=<scene or group>,...` for some); opens game windows |
 | Modrinth page text | `./gradlew modrinthReadme` (regenerate `README.modrinth.md` after every README change) |
+| Release | push a `v<version>` tag: `.github/workflows/release.yml` builds, creates the GitHub release with generated notes and publishes to Modrinth |
 | Publish dry run | `./gradlew publishMods` |
 
 ## Conventions

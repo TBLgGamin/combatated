@@ -43,14 +43,19 @@ set it for the call (Windows PowerShell:
 
 ## Release
 
-1. Bump `mod.version` in `gradle.properties` (semver; the jar version is
-   `<mod.version>+<mc>`).
-2. Build as above.
-3. `gh release create v<version> versions/*/build/libs/combatated-<version>+*.jar --title "Combatated <version>" --notes "<changes>"`
-   (exclude the `-sources` jars).
-4. Modrinth: set `publish.modrinth` in `gradle.properties` and `MODRINTH_TOKEN`
-   in the environment, then `./gradlew publishMods`. Without them it is a dry
-   run. The project icon is `docs/media/modrinth-icon.png`; gallery images are
-   in `docs/media/screenshots/`. `publishMods` also uploads `README.modrinth.md`
-   as the project description (token scope "Write projects"); regenerate it
-   with `./gradlew modrinthReadme` first.
+1. Commit and push everything for the release; CI must be green.
+2. Push a tag: `git tag v<version> && git push origin v<version>` (semver, e.g.
+   `v0.2.0`). `.github/workflows/release.yml` then:
+   - builds both Minecraft versions with `-Pmod.version=<version>` (the tag is
+     the source of the version; `mod.version` in `gradle.properties` only
+     matters for local builds),
+   - creates the GitHub release with generated notes and the two jars,
+   - runs `publishMods` with those notes as the Modrinth changelog, which also
+     uploads `README.modrinth.md` as the project page (run
+     `./gradlew modrinthReadme` before the release when the README changed),
+   - marks the new Modrinth versions client-only (the publish plugin can't).
+3. Check the run: `gh run list --workflow release.yml --limit 1`.
+
+The workflow needs the `MODRINTH_TOKEN` repository secret (scopes: create,
+read and write versions; write projects). Locally, `./gradlew publishMods` is
+a dry run unless `MODRINTH_TOKEN` is set.

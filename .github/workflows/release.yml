@@ -1,0 +1,65 @@
+# Pushing a tag like v0.2.0 releases that version everywhere:
+# builds both Minecraft versions, creates the GitHub release with generated
+# notes and the jars, and publishes the jars to Modrinth with those notes as
+# the changelog. The version comes from the tag; gradle.properties keeps the
+# version of the next release in development.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+
+jobs:
+  release:
+    name: Build, release on GitHub, publish to Modrinth
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Version from the tag
+        run: echo "VERSION=${TAG#v}" >> "$GITHUB_ENV"
+      - name: Build
+        run: ./gradlew spotlessCheck build "-Pmod.version=$VERSION"
+      - name: GitHub release
+        run: |
+          gh release create "$TAG" versions/*/build/libs/combatated-"$VERSION"+*.jar \
+            --title "Combatated $VERSION" --generate-notes --verify-tag
+          {
+            echo "CHANGELOG<<CHANGELOG_END"
+            gh release view "$TAG" --json body --jq .body
+            echo "CHANGELOG_END"
+          } >> "$GITHUB_ENV"
+      - name: Publish to Modrinth
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+        run: ./gradlew publishMods "-Pmod.version=$VERSION"
+      # The publish plugin can't set Modrinth's environment field, so the new
+      # versions are marked client-only here.
+      - name: Mark the Modrinth versions client-only
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+        run: |
+          project=$(grep '^publish.modrinth=' gradle.properties | cut -d= -f2)
+          curl -fsS -H "Authorization: $MODRINTH_TOKEN" -H "User-Agent: TBLgGamin/combatated release" \
+            "https://api.modrinth.com/v2/project/$project/version" \
+            | jq -r --arg v "$VERSION" '.[] | select(.version_number | startswith($v + "+")) | .id' \
+            | while read -r id; do
+                curl -fsS -X PATCH -H "Authorization: $MODRINTH_TOKEN" -H "Content-Type: application/json" \
+                  -H "User-Agent: TBLgGamin/combatated release" \
+                  -d '{"environment":"client_only"}' "https://api.modrinth.com/v3/version/$id"
+              done

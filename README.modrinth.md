@@ -11,6 +11,8 @@
   &middot;
   <a href="#features">Features</a>
   &middot;
+  <a href="https://modrinth.com/mod/combatated">Modrinth</a>
+  &middot;
   <a href="https://github.com/TBLgGamin/combatated/releases">Releases</a>
   &middot;
   <a href="https://github.com/TBLgGamin/combatated/issues">Issues</a>
@@ -131,7 +133,8 @@ under the crosshair.
 
 ### Installation
 
-Download the jar for your Minecraft version from
+Install it from [Modrinth](https://modrinth.com/mod/combatated) (in the Modrinth
+App: search for Combatated), or download the jar for your Minecraft version from
 [Releases](https://github.com/TBLgGamin/combatated/releases):
 
 | Minecraft | Jar |
@@ -301,12 +304,14 @@ own feature enabled.
   `gradle/libs.versions.toml`, which Dependabot updates.
 - **CI.** GitHub Actions runs `spotlessCheck build` on every push and pull
   request and uploads the jars.
-- **Publishing.** Set `publish.modrinth` in `gradle.properties` and
-  `MODRINTH_TOKEN` in the environment, then run `./gradlew publishMods`. The
-  Modrinth project icon is `docs/media/modrinth-icon.png`, and the project page
-  text is `README.modrinth.md` (this README with absolute GitHub URLs, uploaded by
-  `publishMods`); the gallery images are
-  `docs/media/screenshots/`.
+- **Releases.** Push a tag such as `v0.2.0` (`git tag v0.2.0 && git push origin v0.2.0`).
+  The release workflow builds both Minecraft versions with that version, creates
+  the GitHub release with generated notes and the jars, publishes the jars to
+  [Modrinth](https://modrinth.com/mod/combatated) with those notes as the
+  changelog (needs the `MODRINTH_TOKEN` repository secret), and marks the new
+  Modrinth versions client-only. `publishMods` also uploads
+  `README.modrinth.md` as the project page; run `./gradlew modrinthReadme`
+  after README changes.
 
 ```text
 src/main/java/…/feature/        feature framework (toggles, option model, loader)
