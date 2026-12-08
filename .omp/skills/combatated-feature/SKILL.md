@@ -45,7 +45,12 @@ Read `AGENTS.md` first. The core values are the acceptance criteria:
      or the screen, apply after a restart.
    - Shared visuals come from `client/ui/`: `Theme` colors (`good`, `bad`,
      `warning`, `text`, `lineWidth`) instead of new color options, `HudPainter`
-     for text, `HotbarLayout` for hotbar positions.
+     for text, `HotbarLayout` for hotbar positions, `CrosshairLayout` for lines
+     under the crosshair, `ItemIcon` for fixed item icons.
+   - Never create an `ItemStack` in `enable` or a field initializer of
+     something built there: features are enabled before item components are
+     bound, and the client crashes at launch. The server game test does not run
+     client entrypoints, so the build won't catch it.
    - Common code goes in `src/main/java/.../<snake_id>/`. Client-only code goes
      in `src/client/java/.../client/<snake_id>/`.
 5. **Register.** Add the feature to `CommonFeatures.ALL` or
