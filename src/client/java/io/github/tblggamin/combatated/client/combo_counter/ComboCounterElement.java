@@ -3,7 +3,6 @@ package io.github.tblggamin.combatated.client.combo_counter;
 import io.github.tblggamin.combatated.client.ui.CachedText;
 import io.github.tblggamin.combatated.client.ui.CrosshairLayout;
 import io.github.tblggamin.combatated.client.ui.HudPainter;
-import io.github.tblggamin.combatated.client.ui.ItemIcon;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
@@ -13,14 +12,11 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.util.Util;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.Items;
 
-/** The combo: a half-size sword icon followed by the number, with a rainbow shimmer running through its digits. */
+/** The combo: a number one and a half times the text size, with a rainbow shimmer running through its digits. */
 final class ComboCounterElement implements HudElement {
     private static final int TICKS_PER_SECOND = 20;
-    private static final int ICON_SIZE = 8;
-    private static final float ICON_SCALE = 0.5F;
-    private static final int ICON_GAP = 2;
+    private static final float SCALE = 1.5F;
     private static final String[] DIGITS = {"0", "1", "2", "3", "4", "5", "6", "7", "8", "9"};
     // One trip around the color wheel per second, each digit a step further along it.
     private static final float SHIMMER_PERIOD_MS = 1000.0F;
@@ -30,7 +26,6 @@ final class ComboCounterElement implements HudElement {
     private final ComboCounter.Options options;
     private final HudPainter painter;
     private final ComboTracker tracker;
-    private final ItemIcon icon = new ItemIcon(Items.IRON_SWORD);
     private final CachedText text = new CachedText();
 
     ComboCounterElement(ComboCounter.Options options, HudPainter painter) {
@@ -66,19 +61,17 @@ final class ComboCounterElement implements HudElement {
         }
         String label = text.get(combo, Integer::toString);
         int y = CrosshairLayout.lineY(g, mc, 1) + options.offsetY();
-        int x = g.guiWidth() / 2 - (ICON_SIZE + ICON_GAP + painter.width(label)) / 2;
         g.pose().pushMatrix();
-        g.pose().translate(x, y);
-        g.pose().scale(ICON_SCALE, ICON_SCALE);
-        g.item(icon.stack(), 0, 0);
-        g.pose().popMatrix();
+        g.pose().translate(g.guiWidth() / 2.0F, y);
+        g.pose().scale(SCALE, SCALE);
         float hue = (Util.getMillis() % (long) SHIMMER_PERIOD_MS) / SHIMMER_PERIOD_MS;
-        int digitX = x + ICON_SIZE + ICON_GAP;
+        int digitX = -painter.width(label) / 2;
         for (int i = 0; i < label.length(); i++) {
             String digit = DIGITS[label.charAt(i) - '0'];
             painter.text(
-                    g, digit, digitX, y, Mth.hsvToArgb(Mth.frac(hue - i * HUE_STEP_PER_DIGIT), SATURATION, 1.0F, 255));
+                    g, digit, digitX, 0, Mth.hsvToArgb(Mth.frac(hue - i * HUE_STEP_PER_DIGIT), SATURATION, 1.0F, 255));
             digitX += painter.width(digit);
         }
+        g.pose().popMatrix();
     }
 }
