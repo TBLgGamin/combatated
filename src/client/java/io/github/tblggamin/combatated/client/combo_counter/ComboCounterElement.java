@@ -3,6 +3,7 @@ package io.github.tblggamin.combatated.client.combo_counter;
 import io.github.tblggamin.combatated.client.ui.CachedText;
 import io.github.tblggamin.combatated.client.ui.CrosshairLayout;
 import io.github.tblggamin.combatated.client.ui.HudPainter;
+import io.github.tblggamin.combatated.client.ui.ItemIcon;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
@@ -11,8 +12,7 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.util.Util;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Items;
 
 /** The combo: a half-size sword icon followed by the number, with a rainbow shimmer running through its digits. */
@@ -30,7 +30,7 @@ final class ComboCounterElement implements HudElement {
     private final ComboCounter.Options options;
     private final HudPainter painter;
     private final ComboTracker tracker;
-    private final ItemStack icon = new ItemStack(Items.IRON_SWORD);
+    private final ItemIcon icon = new ItemIcon(Items.IRON_SWORD);
     private final CachedText text = new CachedText();
 
     ComboCounterElement(ComboCounter.Options options, HudPainter painter) {
@@ -48,7 +48,7 @@ final class ComboCounterElement implements HudElement {
         }
         if (entityId == player.getId()) {
             tracker.hurt();
-        } else if (causeId == player.getId() && level.getEntity(entityId) instanceof Player) {
+        } else if (causeId == player.getId() && level.getEntity(entityId) instanceof LivingEntity) {
             tracker.hit(level.getGameTime());
         }
     }
@@ -70,7 +70,7 @@ final class ComboCounterElement implements HudElement {
         g.pose().pushMatrix();
         g.pose().translate(x, y);
         g.pose().scale(ICON_SCALE, ICON_SCALE);
-        g.item(icon, 0, 0);
+        g.item(icon.stack(), 0, 0);
         g.pose().popMatrix();
         float hue = (Util.getMillis() % (long) SHIMMER_PERIOD_MS) / SHIMMER_PERIOD_MS;
         int digitX = x + ICON_SIZE + ICON_GAP;

@@ -12,7 +12,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.Nullable;
 
-/** Counts the hits you land on other players in a row, under the block counter. */
+/** Counts the hits you land in a row, on players and mobs, under the block counter. */
 public final class ComboCounter implements Feature<ComboCounter.Options> {
     /**
      * Options of the combo counter.
@@ -23,7 +23,7 @@ public final class ComboCounter implements Feature<ComboCounter.Options> {
      */
     public record Options(int showFrom, float resetSeconds, int offsetY) {}
 
-    public static final Option.IntRange SHOW_FROM = FeatureOptions.intRange("showFrom", 1, 10, 2);
+    public static final Option.IntRange SHOW_FROM = FeatureOptions.intRange("showFrom", 1, 10, 1);
     public static final Option.FloatRange RESET_SECONDS =
             FeatureOptions.floatRange("resetSeconds", 1.0F, 10.0F, 0.5F, 3.0F);
     public static final Option.IntRange OFFSET_Y = FeatureOptions.intRange("offsetY", -1000, 1000, 0);

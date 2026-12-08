@@ -3,6 +3,7 @@ package io.github.tblggamin.combatated.client.armor_hud;
 import io.github.tblggamin.combatated.client.ui.CachedText;
 import io.github.tblggamin.combatated.client.ui.HotbarLayout;
 import io.github.tblggamin.combatated.client.ui.HudPainter;
+import io.github.tblggamin.combatated.client.ui.ItemIcon;
 import java.util.function.IntFunction;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.minecraft.client.AttackIndicatorStatus;
@@ -30,7 +31,7 @@ final class ArmorHudElement implements HudElement {
     private final IntFunction<String> format;
     private final CachedText[] labels = new CachedText[SLOTS.length];
     private final CachedText arrowLabel = new CachedText();
-    private final ItemStack plainArrow = new ItemStack(Items.ARROW);
+    private final ItemIcon plainArrow = new ItemIcon(Items.ARROW);
     // Written on the client tick, read when drawing; arrowIcon is the first arrow stack found.
     private int arrowCount;
     private ItemStack arrowIcon = ItemStack.EMPTY;
@@ -122,7 +123,7 @@ final class ArmorHudElement implements HudElement {
     }
 
     private void drawArrows(GuiGraphicsExtractor g, int x, int y) {
-        g.item(arrowCount > 0 ? arrowIcon : plainArrow, x, y);
+        g.item(arrowCount > 0 ? arrowIcon : plainArrow.stack(), x, y);
         painter.centered(
                 g,
                 arrowLabel.get(arrowCount, Integer::toString),

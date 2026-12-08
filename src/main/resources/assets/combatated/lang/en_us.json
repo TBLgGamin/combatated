@@ -102,7 +102,7 @@
   "combatated.option.armor_hud.arrowCriticalCount": "Arrow Critical Count",
   "combatated.option.armor_hud.arrowCriticalCount.tooltip": "The arrow count turns the bad color at or below this many arrows.",
   "combatated.feature.combo_counter": "Combo Counter",
-  "combatated.feature.combo_counter.tooltip": "Shows how many hits in a row you landed on other players, under the block counter.",
+  "combatated.feature.combo_counter.tooltip": "Shows how many hits in a row you landed on players and mobs, under the block counter.",
   "combatated.option.combo_counter.showFrom": "Show From",
   "combatated.option.combo_counter.showFrom.tooltip": "Combo at which the counter appears.",
   "combatated.option.combo_counter.resetSeconds": "Reset After",

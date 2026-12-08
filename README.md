@@ -64,7 +64,7 @@ optional.
 | Placement outline | `placement_outline` | While you hold a block, the targeted block's outline turns green when right-clicking would place your block against it and red when vanilla's placement rules would refuse. |
 | Cooldown timers | `cooldown_timers` | Seconds left on hotbar and offhand items that are on cooldown (ender pearls, chorus fruit, wind charges), in tenths for the last seconds. |
 | Block counter | `block_counter` | `in hand / in inventory` for the held block under the crosshair, each number colored by its own thresholds, so you know when to switch slots and when to restock. Hidden in creative. |
-| Combo counter | `combo_counter` | A small sword and the number of hits you landed on other players in a row, with a rainbow shimmer, under the block counter. Ends when you take damage or after 3 seconds without a hit. |
+| Combo counter | `combo_counter` | A small sword and the number of hits you landed in a row on players and mobs, with a rainbow shimmer, under the block counter. Ends when you take damage or after 3 seconds without a hit. |
 | Stats HUD | `stats_hud` | Your FPS, measured ping and clicks per second (attack and use) in a corner of the screen. Hidden while the debug screen is open. |
 | Low shield and fire | `low_shield_fire` | Draws the first-person shield and the burning overlay lower, so they cover less of the screen. |
 | Reach outline | `reach_outline` | A line box around other players' hitboxes: the parts within your attack reach are green, the rest red. Hidden behind walls. |
@@ -169,7 +169,7 @@ leaves the file alone so you can fix it.
 | | `totalWarnCount` | `64` | Inventory total at or below which the right number turns yellow |
 | | `totalCriticalCount` | `16` | Same, red |
 | | `offsetY` | `0` | Vertical offset in GUI pixels |
-| `combo_counter.json` | `showFrom` | `2` | Combo at which the counter appears |
+| `combo_counter.json` | `showFrom` | `1` | Combo at which the counter appears |
 | | `resetSeconds` | `3.0` | Seconds without a hit after which the combo ends |
 | | `offsetY` | `0` | Vertical offset in GUI pixels |
 | `stats_hud.json` | `showFps`, `showPing`, `showCps` | `true` | Which lines are shown |
