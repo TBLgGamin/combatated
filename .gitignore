@@ -13,6 +13,16 @@ target/
 __pycache__/
 coverage/
 
+# Gradle, Loom and Stonecutter
+.gradle/
+.kotlin/
+run/
+versions/*/build/
+versions/*/logs/
+versions/*/src/
+*.iml
+out/
+
 # Logs and scratch files
 *.log
 .tmp/

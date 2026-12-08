@@ -15,17 +15,17 @@ updates:
       actions:
         patterns: ["*"]
 
-  # Add the package manager of the project the same way, for example:
-  #
-  # - package-ecosystem: npm        # also bun; or cargo, pip, uv, nuget
-  #   directory: /
-  #   schedule:
-  #     interval: weekly
-  #     day: monday
-  #   commit-message:
-  #     prefix: chore
-  #     include: scope
-  #   groups:
-  #     dependencies:
-  #       update-types: [minor, patch]
-  #       patterns: ["*"]
+  # Build tooling in gradle/libs.versions.toml and settings.gradle.kts. The
+  # Minecraft-version pins in versions/*/gradle.properties are bumped by hand.
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: build
+      include: scope
+    groups:
+      gradle:
+        update-types: [minor, patch]
+        patterns: ["*"]

@@ -13,5 +13,6 @@
 ## Checklist
 
 - [ ] The PR title is a conventional commit (for example `fix(api): ...`); it becomes the commit message
-- [ ] The checks in the README's Development section pass
+- [ ] `./gradlew spotlessCheck build` passes
+- [ ] The change keeps the core values in [AGENTS.md](../AGENTS.md): clean, opinionated, lightweight, highly customizable
 - [ ] Docs are updated when behavior changed
