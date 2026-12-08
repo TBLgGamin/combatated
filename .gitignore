@@ -1,0 +1,29 @@
+# Secrets and local config
+.env
+.env.*
+!.env.example
+*.local
+
+# Dependencies and build output: add the ones of the project's stack
+node_modules/
+dist/
+build/
+target/
+.venv/
+__pycache__/
+coverage/
+
+# Logs and scratch files
+*.log
+.tmp/
+tmp/
+
+# Editors and operating systems
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
