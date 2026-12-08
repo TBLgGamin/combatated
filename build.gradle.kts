@@ -245,5 +245,8 @@ publishMods {
         projectId = modrinthId.ifBlank { "dry-run" }
         minecraftVersions.addAll(prop("mod.mc_targets").split(','))
         requires("fabric-api")
+        // Keeps the project page in sync; the token needs the "Write projects" scope for this.
+        projectDescription =
+            providers.fileContents(rootProject.layout.projectDirectory.file("README.modrinth.md")).asText
     }
 }

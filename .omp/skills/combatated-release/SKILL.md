@@ -51,4 +51,6 @@ set it for the call (Windows PowerShell:
 4. Modrinth: set `publish.modrinth` in `gradle.properties` and `MODRINTH_TOKEN`
    in the environment, then `./gradlew publishMods`. Without them it is a dry
    run. The project icon is `docs/media/modrinth-icon.png`; gallery images are
-   in `docs/media/screenshots/`.
+   in `docs/media/screenshots/`. `publishMods` also uploads `README.modrinth.md`
+   as the project description (token scope "Write projects"); regenerate it
+   with `./gradlew modrinthReadme` first.

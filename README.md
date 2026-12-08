@@ -289,6 +289,7 @@ cd combatated
 | Client | `./gradlew :26.3:runClient` |
 | Dedicated server (for multiplayer tests) | `./gradlew :26.3:runServer` |
 | Screenshots (opens a game window per feature) | `./gradlew :26.3:screenshots`, or `-Pscenes=reach_outline,menu` for some |
+| Modrinth page text (after README changes) | `./gradlew modrinthReadme` |
 | Publish to Modrinth (dry run without a token) | `./gradlew publishMods` |
 
 The jars end up in `versions/<mc>/build/libs/`. The screenshots in
@@ -318,7 +319,9 @@ own feature enabled.
   request and uploads the jars.
 - **Publishing.** Set `publish.modrinth` in `gradle.properties` and
   `MODRINTH_TOKEN` in the environment, then run `./gradlew publishMods`. The
-  Modrinth project icon is `docs/media/modrinth-icon.png`; the gallery images are
+  Modrinth project icon is `docs/media/modrinth-icon.png`, and the project page
+  text is `README.modrinth.md` (this README with absolute GitHub URLs, uploaded by
+  `publishMods`); the gallery images are
   `docs/media/screenshots/`.
 
 ```text

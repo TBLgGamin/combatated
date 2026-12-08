@@ -53,7 +53,8 @@ work back.
    version's sources before Spotless rewrites them.
 7. **Every option change touches four places**: the `OptionSet`, the lang
    file, the README configuration table, and the feature row in the README if
-   the behavior changed.
+   the behavior changed. After any README change, run `./gradlew modrinthReadme`
+   so `README.modrinth.md` matches.
 8. **Features that show information about other players** get a line in the
    README's server rules section.
 9. **Don't launch a dev client to test** unless asked; the maintainer tests the jar
@@ -133,6 +134,7 @@ generates it.
 | Client with hotswap | `./gradlew :26.3:runClient` in debug, then Build › Recompile (Ctrl+Shift+F9) |
 | Dedicated server | `./gradlew :26.3:runServer` |
 | Screenshots | `./gradlew :26.3:screenshots` (`-Pscenes=<scene or group>,...` for some); opens game windows |
+| Modrinth page text | `./gradlew modrinthReadme` (regenerate `README.modrinth.md` after every README change) |
 | Publish dry run | `./gradlew publishMods` |
 
 ## Conventions
