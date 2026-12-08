@@ -2,6 +2,7 @@ package io.github.tblggamin.combatated.client;
 
 import io.github.tblggamin.combatated.client.armor_hud.ArmorHud;
 import io.github.tblggamin.combatated.client.block_counter.BlockCounter;
+import io.github.tblggamin.combatated.client.combo_counter.ComboCounter;
 import io.github.tblggamin.combatated.client.cooldown_timers.CooldownTimers;
 import io.github.tblggamin.combatated.client.low_shield_fire.LowShieldFire;
 import io.github.tblggamin.combatated.client.placement_outline.PlacementOutline;
@@ -25,6 +26,7 @@ final class ClientFeatures {
                 new PlacementOutline(theme),
                 new CooldownTimers(painter),
                 new BlockCounter(painter),
+                new ComboCounter(painter),
                 new StatsHud(painter),
                 new LowShieldFire(),
                 new ReachOutline(theme));

@@ -2,9 +2,9 @@ package io.github.tblggamin.combatated.client.block_counter;
 
 import io.github.tblggamin.combatated.client.HeldBlock;
 import io.github.tblggamin.combatated.client.ui.CachedText;
+import io.github.tblggamin.combatated.client.ui.CrosshairLayout;
 import io.github.tblggamin.combatated.client.ui.HudPainter;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
-import net.minecraft.client.AttackIndicatorStatus;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -61,10 +61,7 @@ final class BlockCounterElement implements HudElement {
         if (held < 0 || !mc.options.getCameraType().isFirstPerson()) {
             return;
         }
-        // Vanilla's crosshair attack indicator occupies height/2 + 9 .. + 25.
-        int y = g.guiHeight() / 2
-                + (mc.options.attackIndicator().get() == AttackIndicatorStatus.CROSSHAIR ? 28 : 12)
-                + options.offsetY();
+        int y = CrosshairLayout.lineY(g, mc, 0) + options.offsetY();
         // Each number gets its own color: the held stack tells when to switch slots, the total when to restock.
         String heldLabel = heldText.get(held, Integer::toString);
         String totalLabel = totalText.get(total, Integer::toString);

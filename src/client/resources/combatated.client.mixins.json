@@ -5,6 +5,7 @@
   "plugin": "io.github.tblggamin.combatated.mixin.CombatatedMixinPlugin",
   "compatibilityLevel": "JAVA_25",
   "client": [
+    "combo_counter.ClientPacketListenerMixin",
     "cooldown_timers.CooldownInstanceAccessor",
     "cooldown_timers.ItemCooldownsAccessor",
     "low_shield_fire.FirstPersonItemMixin",

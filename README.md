@@ -29,7 +29,7 @@
 ---
 
 Combatated is one client-side Fabric mod made up of small PvP features: an
-armor HUD, a block counter, cooldown timers, outlines that tell you whether a
+armor and arrow HUD, a block counter, a combo counter, cooldown timers, outlines that tell you whether a
 hit or a block placement will work, and more. Each feature does what we think
 is right for PvP, with defaults to match, and you can switch each one on or off
 and tune its values, for example _`config/combatated/block_counter.json` →
@@ -59,11 +59,12 @@ optional.
 
 | Feature | Id | What it does |
 | --- | --- | --- |
-| Armor HUD | `armor_hud` | Your four armor pieces as item icons with the vanilla durability bar, in a row next to the hotbar, with the remaining durability (or percentage) above each one. Hidden in creative and spectator. |
+| Armor HUD | `armor_hud` | Your four armor pieces as item icons with the vanilla durability bar, in a row next to the hotbar, with the remaining durability (or percentage) above each one. At the outer end, the arrows in your inventory, shown when you have arrows or carry a bow or crossbow. Hidden in creative and spectator. |
 | Shield indicator | `shield_indicator` | A line box around other players' shields: green while a hit lands, red once the shield really blocks (after vanilla's 0.25 s raise delay). Hidden behind walls. |
 | Placement outline | `placement_outline` | While you hold a block, the targeted block's outline turns green when right-clicking would place your block against it and red when vanilla's placement rules would refuse. |
 | Cooldown timers | `cooldown_timers` | Seconds left on hotbar and offhand items that are on cooldown (ender pearls, chorus fruit, wind charges), in tenths for the last seconds. |
 | Block counter | `block_counter` | `in hand / in inventory` for the held block under the crosshair, each number colored by its own thresholds, so you know when to switch slots and when to restock. Hidden in creative. |
+| Combo counter | `combo_counter` | A small sword and the number of hits you landed on other players in a row, with a rainbow shimmer, under the block counter. Ends when you take damage or after 3 seconds without a hit. |
 | Stats HUD | `stats_hud` | Your FPS, measured ping and clicks per second (attack and use) in a corner of the screen. Hidden while the debug screen is open. |
 | Low shield and fire | `low_shield_fire` | Draws the first-person shield and the burning overlay lower, so they cover less of the screen. |
 | Reach outline | `reach_outline` | A line box around other players' hitboxes: the parts within your attack reach are green, the rest red. Hidden behind walls. |
@@ -156,6 +157,9 @@ leaves the file alone so you can fix it.
 | | `warnPercent` | `25` | Durability percentage at or below which the text turns yellow |
 | | `criticalPercent` | `10` | Same, red |
 | | `offsetX`, `offsetY` | `0` | Position offset in GUI pixels |
+| | `showArrows` | `true` | Show the arrow count at the outer end of the row |
+| | `arrowWarnCount` | `16` | Arrow count at or below which it turns yellow |
+| | `arrowCriticalCount` | `4` | Same, red |
 | `shield_indicator.json` | `showOwn` | `false` | Also outline your own shield in third person |
 | | `maxDistance` | `32` | Blocks beyond which shields get no box |
 | `placement_outline.json` | `opacity` | `1.0` | Opacity of the colored outline (0.1 to 1) |
@@ -164,6 +168,9 @@ leaves the file alone so you can fix it.
 | | `handCriticalCount` | `4` | Same, red |
 | | `totalWarnCount` | `64` | Inventory total at or below which the right number turns yellow |
 | | `totalCriticalCount` | `16` | Same, red |
+| | `offsetY` | `0` | Vertical offset in GUI pixels |
+| `combo_counter.json` | `showFrom` | `2` | Combo at which the counter appears |
+| | `resetSeconds` | `3.0` | Seconds without a hit after which the combo ends |
 | | `offsetY` | `0` | Vertical offset in GUI pixels |
 | `stats_hud.json` | `showFps`, `showPing`, `showCps` | `true` | Which lines are shown |
 | | `corner` | `top_left` | `top_left`, `top_right`, `bottom_left` or `bottom_right` |

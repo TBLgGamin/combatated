@@ -18,6 +18,7 @@ public final class FeatureCatalog {
     public static final FeatureInfo STATS_HUD = new FeatureInfo("stats_hud", true);
     public static final FeatureInfo LOW_SHIELD_FIRE = new FeatureInfo("low_shield_fire", true);
     public static final FeatureInfo REACH_OUTLINE = new FeatureInfo("reach_outline", true);
+    public static final FeatureInfo COMBO_COUNTER = new FeatureInfo("combo_counter", true);
 
     public static final List<FeatureInfo> ALL = List.of(
             ARMOR_HUD,
@@ -27,7 +28,8 @@ public final class FeatureCatalog {
             BLOCK_COUNTER,
             STATS_HUD,
             LOW_SHIELD_FIRE,
-            REACH_OUTLINE);
+            REACH_OUTLINE,
+            COMBO_COUNTER);
 
     private static final Map<String, FeatureInfo> BY_ID = index(ALL);
 
