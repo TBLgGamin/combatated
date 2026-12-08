@@ -1,10 +1,9 @@
-<!-- Uncomment once docs/media/combatated-hero.png exists.
 <p align="center">
-  <img src="docs/media/combatated-hero.png" alt="combatated: HEADLINE" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/combatated-logo-dark.svg">
+    <img src="docs/media/combatated-logo-light.svg" alt="Combatated" width="480">
+  </picture>
 </p>
--->
-
-<h1 align="center">Combatated</h1>
 
 <p align="center">
   <strong>Opinionated PvP features for Fabric. Every feature can be switched off, and every value can be tuned.</strong>
@@ -12,6 +11,8 @@
 
 <p align="center">
   <a href="#quick-start"><strong>Get started</strong></a>
+  &middot;
+  <a href="#features">Features</a>
   &middot;
   <a href="https://github.com/TBLgGamin/combatated/releases">Releases</a>
   &middot;
@@ -27,21 +28,27 @@
 
 ---
 
-Combatated is one Fabric mod made up of PvP features. Each feature does what
-we think is right for PvP, with defaults to match, and you can switch each one
-on or off and tune its values in a plain JSON file, for example
-_`config/combatated/<feature>.json` → `"enabled": false`_.
+Combatated is one client-side Fabric mod made up of small PvP features: an
+armor HUD, a block counter, cooldown timers, outlines that tell you whether a
+hit or a block placement will work, and more. Each feature does what we think
+is right for PvP, with defaults to match, and you can switch each one on or off
+and tune its values, for example _`config/combatated/block_counter.json` →
+`"handWarnCount": 8`_, or in a config screen that looks like the vanilla
+options screens.
 
 A disabled feature costs nothing: its mixins are never applied and its code
-never runs. The mod depends only on Fabric API, has no config screen of its
-own, and shows up in [Mod Menu](https://modrinth.com/mod/modmenu) like any
-other mod.
+never runs. The mod depends only on Fabric API, and everything it draws uses
+vanilla's own item icons, durability bars, fonts and outlines. The config
+screen opens from [Mod Menu](https://modrinth.com/mod/modmenu), which is
+optional.
 
 ## Table of contents
 
 - [Features](#features)
 - [Quick start](#quick-start)
+- [Usage](#usage)
 - [Configuration](#configuration)
+- [Server rules](#server-rules)
 - [How it works](#how-it-works)
 - [Development](#development)
 - [Contributing](#contributing)
@@ -50,13 +57,27 @@ other mod.
 
 ## Features
 
-- **One mod, many toggles.** Every PvP feature lives in this one jar, and each
-  can be switched on or off on its own.
-- **Config files, not menus.** Every option is in a JSON file that is created
-  with defaults on first launch. An invalid value falls back to its own
-  default; the other options are kept.
+| Feature | Id | What it does |
+| --- | --- | --- |
+| Armor HUD | `armor_hud` | Your four armor pieces as item icons with the vanilla durability bar, in a row next to the hotbar, with the remaining durability (or percentage) above each one. Hidden in creative and spectator. |
+| Shield indicator | `shield_indicator` | A line box around other players' shields: green while a hit lands, red once the shield really blocks (after vanilla's 0.25 s raise delay). Hidden behind walls. |
+| Placement outline | `placement_outline` | While you hold a block, the targeted block's outline turns green when right-clicking would place your block against it and red when vanilla's placement rules would refuse. |
+| Cooldown timers | `cooldown_timers` | Seconds left on hotbar and offhand items that are on cooldown (ender pearls, chorus fruit, wind charges), in tenths for the last seconds. |
+| Block counter | `block_counter` | `in hand / in inventory` for the held block under the crosshair, each number colored by its own thresholds, so you know when to switch slots and when to restock. Hidden in creative. |
+| Stats HUD | `stats_hud` | Your FPS, measured ping and clicks per second (attack and use) in a corner of the screen. Hidden while the debug screen is open. |
+| Low shield and fire | `low_shield_fire` | Draws the first-person shield and the burning overlay lower, so they cover less of the screen. |
+| Reach outline | `reach_outline` | A line box around other players' hitboxes: the parts within your attack reach are green, the rest red. Hidden behind walls. |
+
+- **One mod, many toggles.** Every feature lives in this one jar and can be
+  switched on or off on its own.
+- **One look.** Colors, text shadow and line width come from one shared theme,
+  so every feature changes color together.
+- **Config files or a vanilla screen.** Every option is in a JSON file that is
+  created with defaults on first launch, and in a config screen that Mod Menu
+  opens. An invalid value falls back to its own default; the other options are
+  kept.
 - **Zero cost when off.** The mixins of a disabled feature are skipped when the
-  game starts.
+  game starts. HUD numbers are only reformatted when they change.
 - **Several Minecraft versions from one codebase.** Each supported version is
   built from the same source by Stonecutter.
 
@@ -67,32 +88,118 @@ other mod.
 - Minecraft 26.2 or 26.3 with [Fabric Loader](https://fabricmc.net/use/) 0.20.1 or newer
 - [Fabric API](https://modrinth.com/mod/fabric-api)
 - Java 25
+- Optional: [Mod Menu](https://modrinth.com/mod/modmenu) for the config screen
 
 ### Installation
 
 Download the jar for your Minecraft version from
-[Releases](https://github.com/TBLgGamin/combatated/releases) and put it in
-`.minecraft/mods/`, next to Fabric API.
+[Releases](https://github.com/TBLgGamin/combatated/releases):
+
+| Minecraft | Jar |
+| --- | --- |
+| 26.3 | `combatated-<version>+26.3.jar` |
+| 26.2 | `combatated-<version>+26.2.jar` |
+
+Put it in `.minecraft/mods/` (in a launcher such as the Modrinth App: the
+instance's `mods` folder), next to Fabric API, and start the game. Every
+feature is on by default.
+
+### Uninstall
+
+Delete the jar. The settings live in `config/combatated/`; delete that folder
+to remove them too.
+
+## Usage
+
+### Config screen
+
+With Mod Menu installed: Mods → Combatated → Configure.
+
+| Screen | What it does |
+| --- | --- |
+| Main | One row per feature: an on/off button and an Options button. A Theme button at the bottom. |
+| Feature | Enabled, then every option of the feature: on/off buttons, cycle buttons for choices, sliders for numbers. |
+| Theme | The shared colors as `#RRGGBB` text boxes (invalid text turns red and isn't saved), text shadow and line width. |
+
+Changes are written to the same JSON files and apply after a restart.
+
+### Testing the shield indicator alone
+
+The shield indicator only outlines other players' shields. To see it without a
+second player, set `"showOwn": true` in `shield_indicator.json`, restart, hold
+a shield and press F5.
 
 ## Configuration
 
-Each feature has a file named `config/combatated/<feature>.json`:
+Every file is in `config/combatated/`. A feature's file holds `enabled`
+followed by its options, and is created with defaults on first launch. If a
+file can't be read (broken JSON), the mod logs an error, uses the defaults and
+leaves the file alone so you can fix it.
+
+### Theme (`theme.json`)
 
 | Key | Default | Purpose |
 | --- | --- | --- |
-| `enabled` | depends on the feature | Turns the feature on or off. Takes effect after a restart. |
-| other keys | depends on the feature | The feature's options. They are created with defaults, and new options are added on update. |
+| `good` | `#55FF55` | Hit lands, block can be placed, in reach, low ping |
+| `bad` | `#FF5555` | Shield blocks, block can't be placed, out of reach, almost broken |
+| `warning` | `#FFFF55` | Running low, cooldowns, medium ping |
+| `text` | `#FFFFFF` | Neutral HUD text |
+| `textShadow` | `true` | Vanilla drop shadow on HUD text |
+| `lineWidth` | `1.0` | Multiplier on vanilla's outline width (0.5 to 4) |
 
-If the file can't be read (broken JSON), the mod logs an error, uses the
-defaults and leaves the file alone so you can fix it.
+### Features
+
+| File | Key | Default | Purpose |
+| --- | --- | --- | --- |
+| `armor_hud.json` | `text` | `durability` | Text above each piece: `durability`, `percent` or `none` |
+| | `side` | `main_hand` | Hotbar side: `main_hand` or `off_hand` |
+| | `warnPercent` | `25` | Durability percentage at or below which the text turns yellow |
+| | `criticalPercent` | `10` | Same, red |
+| | `offsetX`, `offsetY` | `0` | Position offset in GUI pixels |
+| `shield_indicator.json` | `showOwn` | `false` | Also outline your own shield in third person |
+| | `maxDistance` | `32` | Blocks beyond which shields get no box |
+| `placement_outline.json` | `opacity` | `1.0` | Opacity of the colored outline (0.1 to 1) |
+| `cooldown_timers.json` | `decimalsBelow` | `3.0` | Seconds below which the timer shows tenths; `0` shows whole seconds only |
+| `block_counter.json` | `handWarnCount` | `16` | Held stack count at or below which the left number turns yellow |
+| | `handCriticalCount` | `4` | Same, red |
+| | `totalWarnCount` | `64` | Inventory total at or below which the right number turns yellow |
+| | `totalCriticalCount` | `16` | Same, red |
+| | `offsetY` | `0` | Vertical offset in GUI pixels |
+| `stats_hud.json` | `showFps`, `showPing`, `showCps` | `true` | Which lines are shown |
+| | `corner` | `top_left` | `top_left`, `top_right`, `bottom_left` or `bottom_right` |
+| | `pingIntervalSeconds` | `1` | How often a ping packet is sent on servers |
+| | `pingWarnMs` | `80` | Ping at or above which the line turns yellow |
+| | `pingBadMs` | `150` | Same, red |
+| `low_shield_fire.json` | `shieldOffset` | `0.2` | How far the first-person shield moves down; `0` keeps vanilla |
+| | `fireOffset` | `0.3` | How far the burning overlay moves down; `0` keeps vanilla |
+| `reach_outline.json` | `maxDistance` | `8` | Players farther away than this get no box |
+| | `showOutOfReach` | `true` | Also draw the parts out of reach; off draws only the green parts |
+
+Every feature file also has `enabled` (default `true`).
+
+## Server rules
+
+Server rules on client mods differ. Everything here only reads what your
+client already knows, but some features show information about other players:
+
+| Feature | Note |
+| --- | --- |
+| `reach_outline` | Hypixel disallows mods that indicate "when you can hit them". Turn it off there. |
+| `shield_indicator` | Shows when another player's shield starts blocking, which the same Hypixel rule may cover. |
+| `placement_outline` | Only colors the outline; it doesn't change placement. Some servers ban placement assists, so check. |
+
+The HUD features only show your own information. When in doubt, ask the
+server's staff.
 
 ## How it works
 
-Each feature declares an id, whether it is enabled by default, and a codec for
-its options. While the game starts, a mixin config plugin reads each feature's
-`enabled` flag and skips the mixins under that feature's package when it is
-off. Then the entrypoints load each feature's options, write back the complete
-file, and enable the features that are on.
+Each feature declares an id, whether it is enabled by default, and an
+`OptionSet`: the list of its options with their defaults and bounds. While the
+game starts, a mixin config plugin reads each feature's `enabled` flag and
+skips the mixins under that feature's package when it is off. Then the client
+entrypoint loads the shared theme and every feature's options, writes back the
+complete files, and enables the features that are on. The config screen is
+generated from the same option lists.
 
 ```mermaid
 flowchart LR
@@ -101,10 +208,15 @@ flowchart LR
     toggles --> plugin["CombatatedMixinPlugin: skip mixins of disabled features"]
   end
   subgraph init["Mod initialization"]
-    toggles --> loader["FeatureLoader: parse options, fill defaults, rewrite file"]
+    toggles --> loader["FeatureLoader: read options, fill defaults, rewrite file"]
+    theme["theme.json"] --> loader
     loader --> enable["Feature.enable(options), enabled features only"]
   end
 ```
+
+Outlines are drawn with vanilla's depth-tested line renderer, so they are
+hidden behind blocks like the block outline. The placement outline runs
+vanilla's own placement checks once per tick and targeted face.
 
 ## Development
 
@@ -123,13 +235,17 @@ cd combatated
 | Fast loop (active version) | `./gradlew :26.3:compileJava :26.3:compileClientJava :26.3:test` |
 | Everything CI runs | `./gradlew spotlessCheck build` |
 | Client | `./gradlew :26.3:runClient` |
+| Dedicated server (for multiplayer tests) | `./gradlew :26.3:runServer` |
 | Publish to Modrinth (dry run without a token) | `./gradlew publishMods` |
+
+The jars end up in `versions/<mc>/build/libs/`.
 
 - **Lint.** `javac -Xlint:all -Werror`, [Error Prone](https://errorprone.info/)
   and [NullAway](https://github.com/uber/NullAway) (JSpecify `@NullMarked`)
   run on every compile.
 - **Format.** [Spotless](https://github.com/diffplug/spotless) with Palantir
-  Java Format, ktlint for the Gradle scripts, and Gson for JSON.
+  Java Format, ktlint for the Gradle scripts, and Gson for JSON. Run
+  `spotlessApply` on its own before `build`.
 - **Tests.** JUnit for pure logic. `runGameTest`, which is part of `check`,
   boots a dedicated server with the mod for every Minecraft version.
 - **Hot reload.** Run `runClient` in debug from IntelliJ, edit, then
@@ -144,14 +260,18 @@ cd combatated
 - **CI.** GitHub Actions runs `spotlessCheck build` on every push and pull
   request and uploads the jars.
 - **Publishing.** Set `publish.modrinth` in `gradle.properties` and
-  `MODRINTH_TOKEN` in the environment, then run `./gradlew publishMods`.
+  `MODRINTH_TOKEN` in the environment, then run `./gradlew publishMods`. The
+  Modrinth project icon is `docs/media/modrinth-icon.png`.
 
 ```text
-src/main/java/…/feature/   feature framework (toggles, options, loader)
-src/main/java/…/mixin/     common mixins, one package per feature + the gating plugin
-src/client/java/…/client/  client-only features and mixins
-src/test/java/             JUnit tests
-versions/<mc>/             per-Minecraft-version dependency pins
+src/main/java/…/feature/        feature framework (toggles, option model, loader)
+src/main/java/…/mixin/          common mixins, one package per feature + the gating plugin
+src/client/java/…/client/<id>/  client features
+src/client/java/…/client/ui/    shared theme and HUD drawing
+src/client/java/…/client/config config screen opened from Mod Menu
+src/client/java/…/client/mixin/ client mixins, one package per feature
+src/test/java/                  JUnit tests
+versions/<mc>/                  per-Minecraft-version dependency pins
 ```
 
 [AGENTS.md](AGENTS.md) covers the core values, the conventions, and how to add
