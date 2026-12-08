@@ -9,10 +9,12 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.multiplayer.ClientPacketListener;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.ping.ServerboundPingRequestPacket;
 import net.minecraft.util.Util;
 
-/** The stats lines, in the order FPS, ping, CPS. */
+/** The stats lines, in the order FPS, ping, CPS, kills and deaths. */
 final class StatsHudElement implements HudElement {
     private static final int MARGIN = 2;
     private static final int LINE_PITCH = 10;
@@ -28,6 +30,8 @@ final class StatsHudElement implements HudElement {
     private final CachedText fpsText = new CachedText();
     private final CachedText pingText = new CachedText();
     private final CachedText cpsText = new CachedText();
+    private final KillCounter killCounter = new KillCounter();
+    private final CachedText kdText = new CachedText();
 
     private int fps;
     private int attackCps;
@@ -58,6 +62,24 @@ final class StatsHudElement implements HudElement {
         pingMs = Math.clamp(Util.getMillis() - sentAtMillis, 0, MAX_PING_MS);
     }
 
+    void resetKd() {
+        killCounter.reset();
+    }
+
+    void onGameMessage(Component message, boolean overlay) {
+        LocalPlayer player = Minecraft.getInstance().player;
+        if (!overlay && player != null && DeathMessage.isKillBy(message, player.getUUID())) {
+            killCounter.kill();
+        }
+    }
+
+    void onPlayerKilled(int playerId) {
+        LocalPlayer player = Minecraft.getInstance().player;
+        if (options.showKd() && player != null && player.getId() == playerId) {
+            killCounter.death();
+        }
+    }
+
     void tick(Minecraft mc) {
         fps = mc.getFps();
         long now = Util.getMillis();
@@ -81,7 +103,10 @@ final class StatsHudElement implements HudElement {
         }
         int ping = pingMs;
         boolean showPing = options.showPing() && ping >= 0;
-        int visible = (options.showFps() ? 1 : 0) + (showPing ? 1 : 0) + (options.showCps() ? 1 : 0);
+        int visible = (options.showFps() ? 1 : 0)
+                + (showPing ? 1 : 0)
+                + (options.showCps() ? 1 : 0)
+                + (options.showKd() ? 1 : 0);
         int y = options.corner().bottom() ? g.guiHeight() - MARGIN - visible * LINE_PITCH : MARGIN;
 
         if (options.showFps()) {
@@ -94,6 +119,10 @@ final class StatsHudElement implements HudElement {
         }
         if (options.showCps()) {
             draw(g, cpsText.get(attackCps * 1000 + useCps, StatsHudElement::formatCps), theme.text(), y);
+            y += LINE_PITCH;
+        }
+        if (options.showKd()) {
+            draw(g, kdText.get(killCounter.key(), KillCounter::format), theme.text(), y);
         }
     }
 

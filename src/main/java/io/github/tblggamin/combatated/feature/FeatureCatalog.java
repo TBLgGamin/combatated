@@ -10,15 +10,17 @@ import java.util.Optional;
  * gated; register its implementation in {@code CommonFeatures} or {@code ClientFeatures}.
  */
 public final class FeatureCatalog {
-    public static final FeatureInfo ARMOR_HUD = new FeatureInfo("armor_hud", true);
-    public static final FeatureInfo SHIELD_INDICATOR = new FeatureInfo("shield_indicator", true);
-    public static final FeatureInfo PLACEMENT_OUTLINE = new FeatureInfo("placement_outline", true);
-    public static final FeatureInfo COOLDOWN_TIMERS = new FeatureInfo("cooldown_timers", true);
-    public static final FeatureInfo BLOCK_COUNTER = new FeatureInfo("block_counter", true);
-    public static final FeatureInfo STATS_HUD = new FeatureInfo("stats_hud", true);
-    public static final FeatureInfo LOW_SHIELD_FIRE = new FeatureInfo("low_shield_fire", true);
-    public static final FeatureInfo REACH_OUTLINE = new FeatureInfo("reach_outline", true);
-    public static final FeatureInfo COMBO_COUNTER = new FeatureInfo("combo_counter", true);
+    public static final FeatureInfo ARMOR_HUD = new FeatureInfo("armor_hud", true, FeatureCategory.HUD);
+    public static final FeatureInfo SHIELD_INDICATOR =
+            new FeatureInfo("shield_indicator", true, FeatureCategory.COMBAT);
+    public static final FeatureInfo PLACEMENT_OUTLINE =
+            new FeatureInfo("placement_outline", true, FeatureCategory.BUILDING);
+    public static final FeatureInfo COOLDOWN_TIMERS = new FeatureInfo("cooldown_timers", true, FeatureCategory.HUD);
+    public static final FeatureInfo BLOCK_COUNTER = new FeatureInfo("block_counter", true, FeatureCategory.HUD);
+    public static final FeatureInfo STATS_HUD = new FeatureInfo("stats_hud", true, FeatureCategory.HUD);
+    public static final FeatureInfo LOW_SHIELD_FIRE = new FeatureInfo("low_shield_fire", true, FeatureCategory.VISUALS);
+    public static final FeatureInfo REACH_OUTLINE = new FeatureInfo("reach_outline", true, FeatureCategory.COMBAT);
+    public static final FeatureInfo COMBO_COUNTER = new FeatureInfo("combo_counter", true, FeatureCategory.HUD);
 
     public static final List<FeatureInfo> ALL = List.of(
             ARMOR_HUD,

@@ -9,13 +9,15 @@ import io.github.tblggamin.combatated.feature.FeatureOptions;
 import io.github.tblggamin.combatated.feature.Option;
 import io.github.tblggamin.combatated.feature.OptionSet;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.StringRepresentable;
 import org.jspecify.annotations.Nullable;
 
-/** Own FPS, measured ping and clicks per second. */
+/** Own FPS, measured ping, clicks per second and session kills and deaths. */
 public final class StatsHud implements Feature<StatsHud.Options> {
     public enum Corner implements StringRepresentable {
         TOP_LEFT("top_left", false, false),
@@ -54,7 +56,8 @@ public final class StatsHud implements Feature<StatsHud.Options> {
             Corner corner,
             int pingIntervalSeconds,
             int pingWarnMs,
-            int pingBadMs) {}
+            int pingBadMs,
+            boolean showKd) {}
 
     public static final Option.Toggle SHOW_FPS = FeatureOptions.toggle("showFps", true);
     public static final Option.Toggle SHOW_PING = FeatureOptions.toggle("showPing", true);
@@ -64,6 +67,7 @@ public final class StatsHud implements Feature<StatsHud.Options> {
             FeatureOptions.intRange("pingIntervalSeconds", 1, 60, 1);
     public static final Option.IntRange PING_WARN_MS = FeatureOptions.intRange("pingWarnMs", 0, 10000, 80);
     public static final Option.IntRange PING_BAD_MS = FeatureOptions.intRange("pingBadMs", 0, 10000, 150);
+    public static final Option.Toggle SHOW_KD = FeatureOptions.toggle("showKd", true);
 
     public static final OptionSet<Options> OPTIONS = OptionSet.of(
             values -> new Options(
@@ -73,14 +77,16 @@ public final class StatsHud implements Feature<StatsHud.Options> {
                     values.get(CORNER),
                     values.get(PING_INTERVAL_SECONDS),
                     values.get(PING_WARN_MS),
-                    values.get(PING_BAD_MS)),
+                    values.get(PING_BAD_MS),
+                    values.get(SHOW_KD)),
             SHOW_FPS,
             SHOW_PING,
             SHOW_CPS,
             CORNER,
             PING_INTERVAL_SECONDS,
             PING_WARN_MS,
-            PING_BAD_MS);
+            PING_BAD_MS,
+            SHOW_KD);
 
     private static @Nullable StatsHudElement active;
 
@@ -105,6 +111,10 @@ public final class StatsHud implements Feature<StatsHud.Options> {
         StatsHudElement element = new StatsHudElement(options, painter);
         active = element;
         ClientTickEvents.END_CLIENT_TICK.register(element::tick);
+        if (options.showKd()) {
+            ClientPlayConnectionEvents.JOIN.register((_, _, _) -> element.resetKd());
+            ClientReceiveMessageEvents.GAME.register(element::onGameMessage);
+        }
         HudElementRegistry.attachElementBefore(
                 VanillaHudElements.CHAT, Identifier.fromNamespaceAndPath("combatated", "stats_hud"), element);
     }
@@ -122,6 +132,14 @@ public final class StatsHud implements Feature<StatsHud.Options> {
         StatsHudElement element = active;
         if (element != null) {
             element.onPong(sentAtMillis);
+        }
+    }
+
+    /** Called by the packet listener mixin when the local player dies, on the client thread. */
+    public static void onPlayerKilled(int playerId) {
+        StatsHudElement element = active;
+        if (element != null) {
+            element.onPlayerKilled(playerId);
         }
     }
 }

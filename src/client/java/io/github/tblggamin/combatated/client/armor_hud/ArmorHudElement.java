@@ -31,6 +31,7 @@ final class ArmorHudElement implements HudElement {
     private final IntFunction<String> format;
     private final CachedText[] labels = new CachedText[SLOTS.length];
     private final CachedText arrowLabel = new CachedText();
+    private final CachedText heldLabel = new CachedText();
     private final ItemIcon plainArrow = new ItemIcon(Items.ARROW);
     // Written on the client tick, read when drawing; arrowIcon is the first arrow stack found.
     private int arrowCount;
@@ -96,15 +97,17 @@ final class ArmorHudElement implements HudElement {
             return;
         }
         boolean arrows = options.showArrows() && arrowsShown;
+        ItemStack held = player.getMainHandItem();
+        boolean heldShown = options.showHeldItem() && held.isDamageableItem();
         boolean mainSide = options.side() == ArmorHud.Side.MAIN_HAND;
         boolean right = mainSide == (player.getMainArm() == HumanoidArm.RIGHT);
         // Room for vanilla's hotbar attack indicator or the offhand slot.
         int reserved = mainSide ? (mc.options.attackIndicator().get() == AttackIndicatorStatus.HOTBAR ? 24 : 0) : 29;
-        int width = arrows ? stripWidth + pitch : stripWidth;
+        int width = stripWidth + (arrows ? pitch : 0) + (heldShown ? pitch : 0);
         int x0 = HotbarLayout.sideStripX(g.guiWidth() / 2, right, reserved, width) + options.offsetX();
         int y = HotbarLayout.itemY(g.guiHeight()) + options.offsetY();
-        // The arrow slot is the outer end of the row: after the feet on the right side, before the head on the left.
-        int armorX = arrows && !right ? x0 + pitch : x0;
+        // The held item is the inner end of the row (next to the hotbar), the arrow slot the outer end.
+        int armorX = x0 + (right ? (heldShown ? pitch : 0) : (arrows ? pitch : 0));
         for (int i = 0; i < SLOTS.length; i++) {
             ItemStack stack = player.getItemBySlot(SLOTS[i]);
             if (stack.isEmpty()) {
@@ -117,8 +120,16 @@ final class ArmorHudElement implements HudElement {
                 drawLabel(g, stack, labels[i], x, y);
             }
         }
+        if (heldShown) {
+            int x = right ? x0 : armorX + SLOTS.length * pitch;
+            g.item(held, x, y);
+            g.itemDecorations(mc.font, held, x, y);
+            if (options.text() != ArmorHud.Text.NONE) {
+                drawLabel(g, held, heldLabel, x, y);
+            }
+        }
         if (arrows) {
-            drawArrows(g, right ? x0 + SLOTS.length * pitch : x0, y);
+            drawArrows(g, right ? armorX + SLOTS.length * pitch : x0, y);
         }
     }
 

@@ -29,7 +29,7 @@ ship, however useful it looks.
 
 | Path | What |
 | --- | --- |
-| `src/main/java/.../feature/` | Feature framework: `Feature`, `FeatureInfo`, `FeatureCatalog`, `FeatureToggles`, `FeatureLoader`, and the option model `Option`, `OptionSet`, `OptionsFile` |
+| `src/main/java/.../feature/` | Feature framework: `Feature`, `FeatureInfo`, `FeatureCategory`, `FeatureCatalog`, `FeatureToggles`, `FeatureLoader`, and the option model `Option`, `OptionSet`, `OptionsFile` |
 | `src/main/java/.../mixin/` | Common mixins, one subpackage per feature, plus `CombatatedMixinPlugin` |
 | `src/main/java/.../<feature>/` | Common (both sides) feature code |
 | `src/client/java/.../client/` | Client-only code; Loom's split source sets stop it leaking into the server |
@@ -48,7 +48,8 @@ ship, however useful it looks.
 Use the `combatated-feature` skill (`.omp/skills/combatated-feature/SKILL.md`).
 In short:
 
-1. Add a `FeatureInfo` constant to `FeatureCatalog` and list it in `ALL`.
+1. Add a `FeatureInfo` constant (id, default, `FeatureCategory`) to
+   `FeatureCatalog` and list it in `ALL`.
 2. Implement `Feature<Options>`. Declare each option as an `Option` constant
    from the `FeatureOptions` factories and collect them in an `OptionSet`,
    which builds the `Options` record.
@@ -61,8 +62,8 @@ plus the options, and is written with defaults on first launch. Toggling
 `enabled` takes effect after a restart, because that is when mixins are
 applied.
 
-The config screen lists every feature and every option of its `OptionSet`. It
-needs lang keys in `src/main/resources/assets/combatated/lang/en_us.json`:
+The config screen groups the features by `FeatureCategory` and lists every
+option of each `OptionSet`. It needs lang keys in `src/main/resources/assets/combatated/lang/en_us.json`:
 `combatated.feature.<id>` and its `.tooltip`, and `combatated.option.<id>.<name>`
 with its `.tooltip` and, for a choice, one key per value
 (`combatated.option.<id>.<name>.<value>`).

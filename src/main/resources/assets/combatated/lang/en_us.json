@@ -4,6 +4,14 @@
   "combatated.config.unreadable": "Could not read this file. Fix or delete it.",
   "combatated.config.enabled": "Enabled",
   "combatated.config.theme": "Theme...",
+  "combatated.category.hud": "HUD",
+  "combatated.category.hud.tooltip": "Information drawn on your screen: armor, counters, cooldowns and stats.",
+  "combatated.category.combat": "Combat",
+  "combatated.category.combat.tooltip": "Help with fighting other players.",
+  "combatated.category.building": "Building",
+  "combatated.category.building.tooltip": "Help with placing blocks.",
+  "combatated.category.visuals": "Visuals",
+  "combatated.category.visuals.tooltip": "Changes to how the game looks.",
   "combatated.feature.armor_hud": "Armor HUD",
   "combatated.feature.armor_hud.tooltip": "Shows your armor pieces with their durability next to the hotbar, and the arrows in your inventory.",
   "combatated.feature.shield_indicator": "Shield Indicator",
@@ -108,5 +116,9 @@
   "combatated.option.combo_counter.resetSeconds": "Reset After",
   "combatated.option.combo_counter.resetSeconds.tooltip": "Seconds without landing a hit after which the combo ends.",
   "combatated.option.combo_counter.offsetY": "Vertical Offset",
-  "combatated.option.combo_counter.offsetY.tooltip": "Moves the counter up or down, in GUI pixels."
+  "combatated.option.combo_counter.offsetY.tooltip": "Moves the counter up or down, in GUI pixels.",
+  "combatated.option.armor_hud.showHeldItem": "Show Held Item",
+  "combatated.option.armor_hud.showHeldItem.tooltip": "Also shows the durability of the weapon or tool in your main hand, next to the armor pieces.",
+  "combatated.option.stats_hud.showKd": "Show Kills and Deaths",
+  "combatated.option.stats_hud.showKd.tooltip": "Shows your kills, deaths and kill/death ratio since you joined. Kills are read from the server's death messages, so servers with custom death messages may not count them."
 }

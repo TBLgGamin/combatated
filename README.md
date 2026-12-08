@@ -59,13 +59,13 @@ optional.
 
 | Feature | Id | What it does |
 | --- | --- | --- |
-| Armor HUD | `armor_hud` | Your four armor pieces as item icons with the vanilla durability bar, in a row next to the hotbar, with the remaining durability (or percentage) above each one. At the outer end, the arrows in your inventory, shown when you have arrows or carry a bow or crossbow. Hidden in creative and spectator. |
+| Armor HUD | `armor_hud` | Your four armor pieces and the weapon or tool in your hand as item icons with the vanilla durability bar, in a row next to the hotbar, with the remaining durability (or percentage) above each one. At the outer end, the arrows in your inventory, shown when you have arrows or carry a bow or crossbow. Hidden in creative and spectator. |
 | Shield indicator | `shield_indicator` | A line box around other players' shields: green while a hit lands, red once the shield really blocks (after vanilla's 0.25 s raise delay). Hidden behind walls. |
 | Placement outline | `placement_outline` | While you hold a block, the targeted block's outline turns green when right-clicking would place your block against it and red when vanilla's placement rules would refuse. |
 | Cooldown timers | `cooldown_timers` | Seconds left on hotbar and offhand items that are on cooldown (ender pearls, chorus fruit, wind charges), in tenths for the last seconds. |
 | Block counter | `block_counter` | `in hand / in inventory` for the held block under the crosshair, each number colored by its own thresholds, so you know when to switch slots and when to restock. Hidden in creative. |
 | Combo counter | `combo_counter` | The number of hits you landed in a row on players and mobs, in larger text with a rainbow shimmer, under the block counter. Ends when you take damage or after 3 seconds without a hit. |
-| Stats HUD | `stats_hud` | Your FPS, measured ping and clicks per second (attack and use) in a corner of the screen. Hidden while the debug screen is open. |
+| Stats HUD | `stats_hud` | Your FPS, measured ping, clicks per second (attack and use) and kills, deaths and K/D since you joined, in a corner of the screen. Kills are read from the server's death messages. Hidden while the debug screen is open. |
 | Low shield and fire | `low_shield_fire` | Draws the first-person shield and the burning overlay lower, so they cover less of the screen. |
 | Reach outline | `reach_outline` | A line box around other players' hitboxes: the parts within your attack reach are green, the rest red. Hidden behind walls. |
 
@@ -118,7 +118,8 @@ With Mod Menu installed: Mods → Combatated → Configure.
 
 | Screen | What it does |
 | --- | --- |
-| Main | One row per feature: an on/off button and an Options button. A Theme button at the bottom. |
+| Main | One button per category (HUD, Combat, Building, Visuals) and a Theme button at the bottom. |
+| Category | One row per feature in the category: an on/off button and an Options button. |
 | Feature | Enabled, then every option of the feature: on/off buttons, cycle buttons for choices, sliders for numbers. |
 | Theme | The shared colors as `#RRGGBB` text boxes (invalid text turns red and isn't saved), text shadow and line width. |
 
@@ -158,6 +159,7 @@ leaves the file alone so you can fix it.
 | | `criticalPercent` | `10` | Same, red |
 | | `offsetX`, `offsetY` | `0` | Position offset in GUI pixels |
 | | `showArrows` | `true` | Show the arrow count at the outer end of the row |
+| | `showHeldItem` | `true` | Show the held weapon or tool at the inner end of the row |
 | | `arrowWarnCount` | `16` | Arrow count at or below which it turns yellow |
 | | `arrowCriticalCount` | `4` | Same, red |
 | `shield_indicator.json` | `showOwn` | `false` | Also outline your own shield in third person |
@@ -177,6 +179,7 @@ leaves the file alone so you can fix it.
 | | `pingIntervalSeconds` | `1` | How often a ping packet is sent on servers |
 | | `pingWarnMs` | `80` | Ping at or above which the line turns yellow |
 | | `pingBadMs` | `150` | Same, red |
+| | `showKd` | `true` | Show kills, deaths and K/D since you joined |
 | `low_shield_fire.json` | `shieldOffset` | `0.2` | How far the first-person shield moves down; `0` keeps vanilla |
 | | `fireOffset` | `0.3` | How far the burning overlay moves down; `0` keeps vanilla |
 | `reach_outline.json` | `maxDistance` | `8` | Players farther away than this get no box |

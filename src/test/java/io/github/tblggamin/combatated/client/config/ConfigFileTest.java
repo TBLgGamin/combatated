@@ -8,6 +8,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import io.github.tblggamin.combatated.client.ui.Theme;
 import io.github.tblggamin.combatated.feature.Feature;
+import io.github.tblggamin.combatated.feature.FeatureCategory;
 import io.github.tblggamin.combatated.feature.FeatureInfo;
 import io.github.tblggamin.combatated.feature.FeatureOptions;
 import io.github.tblggamin.combatated.feature.FeatureToggles;
@@ -32,7 +33,7 @@ class ConfigFileTest {
 
         @Override
         public FeatureInfo info() {
-            return new FeatureInfo("test_feature", true);
+            return new FeatureInfo("test_feature", true, FeatureCategory.HUD);
         }
 
         @Override

@@ -24,8 +24,9 @@ Read `AGENTS.md` first. The core values are the acceptance criteria:
 ## Steps
 
 1. **Identity.** Add a `public static final FeatureInfo <NAME> = new
-   FeatureInfo("<snake_id>", <enabledByDefault>)` constant to `FeatureCatalog`
-   and list it in `FeatureCatalog.ALL`. The id is also the config file name,
+   FeatureInfo("<snake_id>", <enabledByDefault>, FeatureCategory.<CATEGORY>)` constant to `FeatureCatalog`
+   and list it in `FeatureCatalog.ALL`. The category (`HUD`, `COMBAT`,
+   `BUILDING`, `VISUALS`) is the config screen group a feature is listed in. The id is also the config file name,
    the mixin subpackage and the lang key prefix. `info()` returns the constant.
 2. **Options.** Keep a plain `Options` record. Declare each option as a
    `public static final` constant from the `FeatureOptions` factories

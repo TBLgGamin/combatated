@@ -59,7 +59,8 @@ public final class ArmorHud implements Feature<ArmorHud.Options> {
             int offsetY,
             boolean showArrows,
             int arrowWarnCount,
-            int arrowCriticalCount) {}
+            int arrowCriticalCount,
+            boolean showHeldItem) {}
 
     public static final Option.Choice<Text> TEXT = FeatureOptions.choice("text", Text.class, Text.DURABILITY);
     public static final Option.Choice<Side> SIDE = FeatureOptions.choice("side", Side.class, Side.MAIN_HAND);
@@ -71,6 +72,7 @@ public final class ArmorHud implements Feature<ArmorHud.Options> {
     public static final Option.IntRange ARROW_WARN_COUNT = FeatureOptions.intRange("arrowWarnCount", 0, 2304, 16);
     public static final Option.IntRange ARROW_CRITICAL_COUNT =
             FeatureOptions.intRange("arrowCriticalCount", 0, 2304, 4);
+    public static final Option.Toggle SHOW_HELD_ITEM = FeatureOptions.toggle("showHeldItem", true);
 
     public static final OptionSet<Options> OPTIONS = OptionSet.of(
             values -> new Options(
@@ -82,7 +84,8 @@ public final class ArmorHud implements Feature<ArmorHud.Options> {
                     values.get(OFFSET_Y),
                     values.get(SHOW_ARROWS),
                     values.get(ARROW_WARN_COUNT),
-                    values.get(ARROW_CRITICAL_COUNT)),
+                    values.get(ARROW_CRITICAL_COUNT),
+                    values.get(SHOW_HELD_ITEM)),
             TEXT,
             SIDE,
             WARN_PERCENT,
@@ -91,7 +94,8 @@ public final class ArmorHud implements Feature<ArmorHud.Options> {
             OFFSET_Y,
             SHOW_ARROWS,
             ARROW_WARN_COUNT,
-            ARROW_CRITICAL_COUNT);
+            ARROW_CRITICAL_COUNT,
+            SHOW_HELD_ITEM);
 
     private final HudPainter painter;
 

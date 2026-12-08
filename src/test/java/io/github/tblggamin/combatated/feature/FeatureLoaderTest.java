@@ -25,7 +25,7 @@ class FeatureLoaderTest {
         private final FeatureInfo info;
 
         TestFeature(boolean enabledByDefault) {
-            info = new FeatureInfo("test_feature", enabledByDefault);
+            info = new FeatureInfo("test_feature", enabledByDefault, FeatureCategory.HUD);
         }
 
         @Override
@@ -85,7 +85,7 @@ class FeatureLoaderTest {
     void togglesFallBackToTheDefaultWhenEnabledIsNotABoolean() throws IOException {
         Files.writeString(dir.resolve("test_feature.json"), "{\"enabled\": \"yes\"}");
 
-        assertTrue(new FeatureToggles(dir).isEnabled(new FeatureInfo("test_feature", true)));
-        assertFalse(new FeatureToggles(dir).isEnabled(new FeatureInfo("test_feature", false)));
+        assertTrue(new FeatureToggles(dir).isEnabled(new FeatureInfo("test_feature", true, FeatureCategory.HUD)));
+        assertFalse(new FeatureToggles(dir).isEnabled(new FeatureInfo("test_feature", false, FeatureCategory.HUD)));
     }
 }
